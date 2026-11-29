@@ -1,6 +1,6 @@
 MATLAB implementation for the paper:
 > Yichao Wu & Yufeng Liu (2007). Robust Truncated Hinge Loss Support Vector Machines.
-> Journal of the American Statistical Association, 102(479): 974®C983.
+> Journal of the American Statistical Association, 102(479): 974ÊØè983.
 > DOI: 10.1198/016214507000000617
 
 This code implements the RSVM using the Difference of Convex Functions Algorithm (DCA / CCCP).
@@ -9,13 +9,18 @@ The truncated hinge loss is robust against outliers; DCA decomposes the nonconve
 ## File structure
 ```
 
-©¿©§©§ Demo_RSVM.m                 % Main script: data loading, train/test split, run DCA and evaluation
-©¿©§©§ rsvm_dca_quadprog.m         % DCA (CCCP) main iteration loop for RSVM
-©¿©§©§ svm_dual_quadprog.m         % Dual QP solver for weighted SVM using quadprog
-©¿©§©§ rsvm_objective.m            % Compute full objective value of RSVM
-©¿©§©§ README.md
-©¿©§©§ X.txt                       % Feature matrix: one sample per row
-©∏©§©§ Y.txt                       % Binary label vector, entries are +1 / -1
+ Demo_RSVM.m                 % Main script: data loading, train/test split, run DCA and evaluation
+
+rsvm_dca_quadprog.m         % DCA (CCCP) main iteration loop for RSVM
+
+svm_dual_quadprog.m         % Dual QP solver for weighted SVM using quadprog
+
+rsvm_objective.m            % Compute full objective value of RSVM
+
+
+X.txt                       % Feature matrix: one sample per row
+
+Y.txt                       % Binary label vector, entries are +1 / -1
 
 ```
 
@@ -23,7 +28,7 @@ The truncated hinge loss is robust against outliers; DCA decomposes the nonconve
 RSVM replaces the standard hinge loss with a **truncated hinge loss**: samples with large margin violations are capped, so outliers no longer dominate the objective.
 The pipeline:
 1. Z-score normalization of feature data.
-2. 80% / 20% train®Ctest partition.
+2. 80% / 20% trainÊØètest partition.
 3. DCA outer iteration: construct a convex surrogate weighted hinge loss at the current iterate.
 4. Each surrogate is solved as a dual SVM quadratic program by `quadprog`.
 5. Stop when relative objective change falls below the tolerance.
