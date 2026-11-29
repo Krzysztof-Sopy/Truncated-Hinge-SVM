@@ -1,6 +1,6 @@
 MATLAB implementation for the paper:
 > Yichao Wu & Yufeng Liu (2007). Robust Truncated Hinge Loss Support Vector Machines.
-> Journal of the American Statistical Association, 102(479): 974每983.
+> Journal of the American Statistical Association, 102(479): 974-983.
 > DOI: 10.1198/016214507000000617
 
 This code implements the RSVM using the Difference of Convex Functions Algorithm (DCA / CCCP).
